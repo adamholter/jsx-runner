@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "JSX Runner",
+  "version": "1.0",
+  "description": "Renders .jsx and .tsx files directly in the browser. No build step.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["webNavigation", "tabs"],
+  "host_permissions": [
+    "file://*/*",
+    "http://localhost:7432/*"
+  ],
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

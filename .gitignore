@@ -1,0 +1,4 @@
+node_modules/
+*.log
+stdout.log
+stderr.log
