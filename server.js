@@ -607,7 +607,13 @@ async function uploadFile(file) {
 const snippets = new Map();
 let snippetCounter = 0;
 
+// /run?file= reads any local file, so only answer loopback Host headers (blocks DNS rebinding).
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, `[::1]:${PORT}`]);
+
 const server = http.createServer(async (req, res) => {
+  if (!ALLOWED_HOSTS.has(String(req.headers.host || '').toLowerCase())) {
+    res.writeHead(403); res.end('Forbidden'); return;
+  }
   const url = new URL(req.url, `http://localhost:${PORT}`);
 
   // Home page
@@ -740,6 +746,6 @@ function parseParts(body, boundary) {
   return result;
 }
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.JSX_RUNNER_HOST || '127.0.0.1', () => {
   console.log(`JSX Runner running at http://localhost:${PORT}`);
 });
