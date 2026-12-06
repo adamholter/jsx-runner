@@ -746,6 +746,6 @@ function parseParts(body, boundary) {
   return result;
 }
 
-server.listen(PORT, process.env.JSX_RUNNER_HOST || '127.0.0.1', () => {
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`JSX Runner running at http://localhost:${PORT}`);
 });
